@@ -1,3 +1,5 @@
+let students = [];
+
 const studentForm = document.querySelector("#studentForm");
 const studentNameInput = document.querySelector("#studentName");
 const studentNumberInput = document.querySelector("#studentNumber");
@@ -13,7 +15,13 @@ studentForm.addEventListener("submit", function (event) {
   const studentNumber = studentNumberInput.value;
   const department = departmentInput.value;
 
-  console.log("Öğrenci Adı:", studentName);
-  console.log("Öğrenci Numarası:", studentNumber);
-  console.log("Bölüm:", department);
+  const student = {
+    name: studentName,
+    number: studentNumber,
+    department: department,
+  };
+
+  students.push(student);
+
+  console.log(students);
 });
