@@ -8,6 +8,22 @@ const studentTableBody = document.querySelector("#studentTableBody");
 
 console.log("Öğrenci kayıt sistemi hazır.");
 
+function renderStudents() {
+  studentTableBody.innerHTML = "";
+
+  students.forEach(function (student) {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${student.name}</td>
+      <td>${student.number}</td>
+      <td>${student.department}</td>
+    `;
+
+    studentTableBody.appendChild(row);
+  });
+}
+
 studentForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -23,5 +39,7 @@ studentForm.addEventListener("submit", function (event) {
 
   students.push(student);
 
-  console.log(students);
+  renderStudents();
+
+  studentForm.reset();
 });
