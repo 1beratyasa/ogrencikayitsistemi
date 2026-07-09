@@ -94,3 +94,30 @@ tbody tr:hover {
   font-size: 14px;
   font-weight: bold;
 }
+.delete-button {
+  background-color: #dc2626;
+}
+
+.delete-button:hover {
+  background-color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+}
