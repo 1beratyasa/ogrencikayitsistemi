@@ -15,13 +15,18 @@ function saveStudents() {
 function renderStudents() {
   studentTableBody.innerHTML = "";
 
-  students.forEach(function (student) {
+  students.forEach(function (student, index) {
     const row = document.createElement("tr");
 
     row.innerHTML = `
       <td>${student.name}</td>
       <td>${student.number}</td>
       <td>${student.department}</td>
+      <td>
+        <button type="button" class="delete-button" data-index="${index}">
+          Sil
+        </button>
+      </td>
     `;
 
     studentTableBody.appendChild(row);
