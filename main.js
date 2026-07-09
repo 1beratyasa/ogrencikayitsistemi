@@ -36,10 +36,14 @@ function renderStudents() {
 studentForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const studentName = studentNameInput.value;
-  const studentNumber = studentNumberInput.value;
-  const department = departmentInput.value;
+  const studentName = studentNameInput.value.trim();
+const studentNumber = studentNumberInput.value.trim();
+const department = departmentInput.value.trim();
 
+if (!studentName || !studentNumber || !department) {
+  alert("Lütfen tüm alanları doldurunuz.");
+  return;
+}
   const student = {
     name: studentName,
     number: studentNumber,
