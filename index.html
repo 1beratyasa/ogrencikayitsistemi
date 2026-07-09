@@ -8,9 +8,44 @@
 </head>
 <body>
   <main>
-    <h1>Öğrenci Kayıt Sistemi</h1>
-    <p>Öğrenci bilgilerini kaydetmek için hazırlanmış basit bir sistem.</p>
-  </main>
+  <main>
+  <h1>Öğrenci Kayıt Sistemi</h1>
+  <p>Öğrenci bilgilerini kaydetmek için hazırlanmış basit bir sistem.</p>
+
+  <form id="studentForm">
+    <div>
+      <label for="studentName">Öğrenci Adı</label>
+      <input
+        type="text"
+        id="studentName"
+        name="studentName"
+        placeholder="Öğrenci adını giriniz"
+      />
+    </div>
+
+    <div>
+      <label for="studentNumber">Öğrenci Numarası</label>
+      <input
+        type="text"
+        id="studentNumber"
+        name="studentNumber"
+        placeholder="Öğrenci numarasını giriniz"
+      />
+    </div>
+
+    <div>
+      <label for="department">Bölüm</label>
+      <input
+        type="text"
+        id="department"
+        name="department"
+        placeholder="Bölüm adını giriniz"
+      />
+    </div>
+
+    <button type="submit">Kayıt Ekle</button>
+  </form>
+</main>
 
   <script src="main.js"></script>
 </body>
