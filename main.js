@@ -1,4 +1,4 @@
-let students = [];
+let students = JSON.parse(localStorage.getItem("students")) || [];
 
 const studentForm = document.querySelector("#studentForm");
 const studentNameInput = document.querySelector("#studentName");
@@ -7,6 +7,10 @@ const departmentInput = document.querySelector("#department");
 const studentTableBody = document.querySelector("#studentTableBody");
 
 console.log("Öğrenci kayıt sistemi hazır.");
+
+function saveStudents() {
+  localStorage.setItem("students", JSON.stringify(students));
+}
 
 function renderStudents() {
   studentTableBody.innerHTML = "";
@@ -39,7 +43,10 @@ studentForm.addEventListener("submit", function (event) {
 
   students.push(student);
 
+  saveStudents();
   renderStudents();
 
   studentForm.reset();
 });
+
+renderStudents();
