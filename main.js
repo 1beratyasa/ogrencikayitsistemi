@@ -5,6 +5,7 @@ const studentNameInput = document.querySelector("#studentName");
 const studentNumberInput = document.querySelector("#studentNumber");
 const departmentInput = document.querySelector("#department");
 const studentTableBody = document.querySelector("#studentTableBody");
+const formMessage = document.querySelector("#formMessage");
 
 console.log("Öğrenci kayıt sistemi hazır.");
 
@@ -41,9 +42,11 @@ const studentNumber = studentNumberInput.value.trim();
 const department = departmentInput.value.trim();
 
 if (!studentName || !studentNumber || !department) {
-  alert("Lütfen tüm alanları doldurunuz.");
+  formMessage.textContent = "Lütfen tüm alanları doldurunuz.";
   return;
 }
+
+formMessage.textContent = "";
   const student = {
     name: studentName,
     number: studentNumber,
