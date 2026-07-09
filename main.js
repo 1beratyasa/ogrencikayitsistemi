@@ -53,5 +53,15 @@ studentForm.addEventListener("submit", function (event) {
 
   studentForm.reset();
 });
+studentTableBody.addEventListener("click", function (event) {
+  if (event.target.classList.contains("delete-button")) {
+    const studentIndex = event.target.dataset.index;
+
+    students.splice(studentIndex, 1);
+
+    saveStudents();
+    renderStudents();
+  }
+});
 
 renderStudents();
