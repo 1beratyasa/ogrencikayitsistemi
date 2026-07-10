@@ -5,6 +5,7 @@ const studentNameInput = document.querySelector("#studentName");
 const studentNumberInput = document.querySelector("#studentNumber");
 const departmentInput = document.querySelector("#department");
 const studentTableBody = document.querySelector("#studentTableBody");
+const formMessage = document.querySelector("#formMessage");
 
 console.log("Öğrenci kayıt sistemi hazır.");
 
@@ -15,13 +16,18 @@ function saveStudents() {
 function renderStudents() {
   studentTableBody.innerHTML = "";
 
-  students.forEach(function (student) {
+  students.forEach(function (student, index) {
     const row = document.createElement("tr");
 
     row.innerHTML = `
       <td>${student.name}</td>
       <td>${student.number}</td>
       <td>${student.department}</td>
+      <td>
+        <button type="button" class="delete-button" data-index="${index}">
+          Sil
+        </button>
+      </td>
     `;
 
     studentTableBody.appendChild(row);
@@ -31,10 +37,16 @@ function renderStudents() {
 studentForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const studentName = studentNameInput.value;
-  const studentNumber = studentNumberInput.value;
-  const department = departmentInput.value;
+  const studentName = studentNameInput.value.trim();
+const studentNumber = studentNumberInput.value.trim();
+const department = departmentInput.value.trim();
 
+if (!studentName || !studentNumber || !department) {
+  formMessage.textContent = "Lütfen tüm alanları doldurunuz.";
+  return;
+}
+
+formMessage.textContent = "";
   const student = {
     name: studentName,
     number: studentNumber,
@@ -47,6 +59,16 @@ studentForm.addEventListener("submit", function (event) {
   renderStudents();
 
   studentForm.reset();
+});
+studentTableBody.addEventListener("click", function (event) {
+  if (event.target.classList.contains("delete-button")) {
+    const studentIndex = event.target.dataset.index;
+
+    students.splice(studentIndex, 1);
+
+    saveStudents();
+    renderStudents();
+  }
 });
 
 renderStudents();
